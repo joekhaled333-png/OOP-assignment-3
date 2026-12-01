@@ -1,0 +1,94 @@
+#include "BoardGame_Framework.h"
+#include "XO_Game.h"
+#include <iostream>
+
+void play_xo() {
+    auto ui = std::make_shared<XOConsoleUI>();
+    auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+int main() {
+    while (true) {
+        std::cout << "\n==============================\n"
+            << "   FCAI Board Games Menu\n"
+            << "==============================\n"
+            << "1.  SUS\n"
+            << "2.  Four-in-a-row\n"
+            << "3.  5x5 Tic Tac Toe\n"
+            << "4.  Word Tic-Tac-Toe\n"
+            << "5.  Misere Tic-Tac-Toe\n"
+            << "6.  Diamond Tic-Tac-Toe\n"
+            << "7.  4x4 Tic-Tac-Toe\n"
+            << "8.  Pyramid Tic-Tac-Toe\n"
+            << "9.  Numerical Tic-Tac-Toe\n"
+            << "10. Obstacles Tic-Tac-Toe\n"
+            << "11. Infinity Tic-Tac-Toe\n"
+            << "12. Ultimate Tic-Tac-Toe\n"
+            << "13. Memory Tic-Tac-Toe\n"
+            << "14. X-O Game(DEMO)\n"
+            << "0.  Exit\n"
+            << "Choice: ";
+
+        int choice;
+        if (!(std::cin >> choice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
+        }
+
+        if (choice == 0) break;
+
+        switch (choice) {
+        case 1:
+            // play_sus();
+            break; 
+        case 2:
+            // play_four_in_a_row();
+            break; 
+        case 3:
+            // play_5x5_tic_tac_toe();
+            break;
+        case 4:
+            // play_word_tic_tac_toe();
+            break;
+        case 5:
+            // play_misere_tic_tac_toe();
+            break;
+        case 6:
+            // play_diamond_tic_tac_toe();
+            break;
+        case 7:
+            // play_4x4_tic_tac_toe();
+            break;
+        case 8:
+            // play_pyramid_tic_tac_toe();
+            break;
+        case 9:
+            // play_numerical_tic_tac_toe();
+            break;
+        case 10:
+            // play_obstacles_tic_tac_toe();
+            break;
+        case 11:
+            // play_infinity_tic_tac_toe();
+            break;
+        case 12:
+            // play_ultimate_tic_tac_toe();
+            break;
+        case 13:
+            // play_memory_tic_tac_toe();
+            break;
+        case 14:
+            play_xo();
+            break;
+        default:
+            std::cout << "Invalid choice. Try again.\n";
+            break;
+        }
+    }
+    return 0;
+}
