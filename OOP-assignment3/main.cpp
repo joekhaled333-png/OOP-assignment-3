@@ -1,4 +1,5 @@
 #include "BoardGame_Framework.h"
+#include "Numerical.h"
 #include "XO_Game.h"
 #include <iostream>
 
@@ -68,7 +69,7 @@ int main() {
             // play_pyramid_tic_tac_toe();
             break;
         case 9:
-            // play_numerical_tic_tac_toe();
+           play_Numerical();
             break;
         case 10:
             // play_obstacles_tic_tac_toe();
