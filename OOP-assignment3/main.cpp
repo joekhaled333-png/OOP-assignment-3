@@ -1,8 +1,8 @@
 #include "BoardGame_Framework.h"
 #include "Numerical.h"
 #include "XO_Game.h"
+#include "Memory .h"
 #include <iostream>
-
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
@@ -81,7 +81,7 @@ int main() {
             // play_ultimate_tic_tac_toe();
             break;
         case 13:
-            // play_memory_tic_tac_toe();
+            play_memory_tic_tac_toe();
             break;
         case 14:
             play_xo();
