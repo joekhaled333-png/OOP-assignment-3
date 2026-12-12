@@ -62,9 +62,15 @@ int main() {
         case 6:
             // play_diamond_tic_tac_toe();
             break;
-        case 7:
-            // play_4x4_tic_tac_toe();
+        case 7: {
+            auto ui = std::make_unique<FourByFourConsoleUI>();
+            auto board = std::make_unique<FourByFourBoard>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(std::move(board), players, std::move(ui));
+            engine.run();
             break;
+        }
         case 8:
             // play_pyramid_tic_tac_toe();
             break;
