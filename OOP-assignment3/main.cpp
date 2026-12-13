@@ -4,6 +4,7 @@
 #include "Memory_Game.h"
 #include "FourByFour_Game.h"
 #include "5x5_Tic_Tac_Toe.h"
+#include "WordTicTacToe.h"
 #include <iostream>
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -55,7 +56,7 @@ int main() {
             play_FiveByFive();
             break;
         case 4:
-            // play_word_tic_tac_toe();
+            play_word_tic_tac_toe();
             break;
         case 5:
             // play_misere_tic_tac_toe();
