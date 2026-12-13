@@ -2,6 +2,7 @@
 #include "Numerical.h"
 #include "XO_Game.h"
 #include "Memory_Game.h"
+#include "5x5_Tic_Tac_Toe.h"
 #include <iostream>
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -30,7 +31,6 @@ int main() {
             << "11. Infinity Tic-Tac-Toe\n"
             << "12. Ultimate Tic-Tac-Toe\n"
             << "13. Memory Tic-Tac-Toe\n"
-            << "14. X-O Game(DEMO)\n"
             << "0.  Exit\n"
             << "Choice: ";
 
@@ -51,7 +51,7 @@ int main() {
             // play_four_in_a_row();
             break; 
         case 3:
-            // play_5x5_tic_tac_toe();
+            play_FiveByFive();
             break;
         case 4:
             // play_word_tic_tac_toe();
@@ -83,9 +83,7 @@ int main() {
         case 13:
             play_memory_tic_tac_toe();
             break;
-        case 14:
-            play_xo();
-            break;
+
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
