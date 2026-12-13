@@ -5,6 +5,7 @@
 #include "FourByFour_Game.h"
 #include "5x5_Tic_Tac_Toe.h"
 #include "WordTicTacToe.h"
+#include "Pyramid_Game.h"
 #include <iostream>
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -73,9 +74,14 @@ int main() {
             engine.run();
             break;
         }
-        case 8:
-            // play_pyramid_tic_tac_toe();
+        case 8: {
+            auto ui = std::make_unique<PyramidConsoleUI>();
+            auto board = std::make_unique<PyramidBoard>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> engine(std::move(board), players, std::move(ui));
+            engine.run();
             break;
+        }
         case 9:
            play_Numerical();
             break;
