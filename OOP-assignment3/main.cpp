@@ -1,20 +1,12 @@
 #include "BoardGame_Framework.h"
-#include "Numerical.h"
-#include "XO_Game.h"
+#include "Numerical.h"2
 #include "Memory_Game.h"
 #include "FourByFour_Game.h"
 #include "5x5_Tic_Tac_Toe.h"
 #include "WordTicTacToe.h"
 #include "Pyramid_Game.h"
+#include "Four-in-a-row.h"
 #include <iostream>
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
 
 int main() {
     while (true) {
@@ -51,7 +43,7 @@ int main() {
             // play_sus();
             break; 
         case 2:
-            // play_four_in_a_row();
+            play_four_in_a_row();
             break; 
         case 3:
             play_FiveByFive();
