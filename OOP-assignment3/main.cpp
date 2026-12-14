@@ -6,6 +6,7 @@
 #include "WordTicTacToe.h"
 #include "Pyramid_Game.h"
 #include "Four-in-a-row.h"
+#include "Ultimate_Game.h"    
 #include <iostream>
 
 int main() {
@@ -84,7 +85,7 @@ int main() {
             // play_infinity_tic_tac_toe();
             break;
         case 12:
-            // play_ultimate_tic_tac_toe();
+            play_ultimate_tic_tac_toe();
             break;
         case 13:
             play_memory_tic_tac_toe();
