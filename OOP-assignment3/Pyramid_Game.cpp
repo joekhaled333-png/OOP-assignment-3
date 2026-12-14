@@ -1,7 +1,5 @@
 #include "Pyramid_Game.h"
 #include <iostream>
-#include <algorithm>
-#include <limits>
 
 PyramidBoard::PyramidBoard() : bgf::Board<char>(3, 5) {
     for (int r = 0; r < rows; ++r) {
@@ -33,16 +31,6 @@ bool PyramidBoard::update_board(const bgf::Move<char>& move) {
 
     board[r][c] = sym;
     n_moves++;
-    return true;
-}
-
-bool PyramidBoard::undo_move(const bgf::Move<char>& move) {
-    int r = move.get_x();
-    int c = move.get_y();
-
-    if (!is_valid_cell(r, c)) return false;
-    board[r][c] = blank_symbol;
-    n_moves--;
     return true;
 }
 
@@ -97,69 +85,6 @@ std::unique_ptr<bgf::Board<char>> PyramidBoard::clone() const {
     return std::make_unique<PyramidBoard>(*this);
 }
 
-PyramidAIPlayer::PyramidAIPlayer(const std::string& name, char symbol)
-    : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {}
-
-int PyramidAIPlayer::minimax(PyramidBoard& board, int depth, int alpha, int beta, bool is_maximizing, char ai_sym, char opp_sym) {
-    if (board.check_symbol_win(ai_sym)) return 100 - depth;
-    if (board.check_symbol_win(opp_sym)) return -100 + depth;
-    if (board.n_moves >= 9) return 0;
-
-    char current_sym = is_maximizing ? ai_sym : opp_sym;
-    auto moves = board.get_valid_moves(current_sym);
-    if (moves.empty()) return 0;
-
-    if (is_maximizing) {
-        int best_val = std::numeric_limits<int>::min();
-        for (const auto& m : moves) {
-            board.update_board(m);
-            int val = minimax(board, depth + 1, alpha, beta, false, ai_sym, opp_sym);
-            board.undo_move(m);
-            best_val = std::max(best_val, val);
-            alpha = std::max(alpha, best_val);
-            if (beta <= alpha) break;
-        }
-        return best_val;
-    } else {
-        int best_val = std::numeric_limits<int>::max();
-        for (const auto& m : moves) {
-            board.update_board(m);
-            int val = minimax(board, depth + 1, alpha, beta, true, ai_sym, opp_sym);
-            board.undo_move(m);
-            best_val = std::min(best_val, val);
-            beta = std::min(beta, best_val);
-            if (beta <= alpha) break;
-        }
-        return best_val;
-    }
-}
-
-std::optional<bgf::Move<char>> PyramidAIPlayer::choose_move() {
-    auto cloned_base = boardPtr->clone();
-    auto* sim_board = dynamic_cast<PyramidBoard*>(cloned_base.get());
-    if (!sim_board) return std::nullopt;
-
-    char ai_sym = get_symbol();
-    char opp_sym = (ai_sym == 'X') ? 'O' : 'X';
-    auto moves = sim_board->get_valid_moves(ai_sym);
-    if (moves.empty()) return std::nullopt;
-
-    bgf::Move<char> best_move = moves[0];
-    int best_val = std::numeric_limits<int>::min();
-
-    for (const auto& m : moves) {
-        sim_board->update_board(m);
-        int move_val = minimax(*sim_board, 0, std::numeric_limits<int>::min(), std::numeric_limits<int>::max(), false, ai_sym, opp_sym);
-        sim_board->undo_move(m);
-
-        if (move_val > best_val) {
-            best_val = move_val;
-            best_move = m;
-        }
-    }
-    return best_move;
-}
-
 PyramidConsoleUI::PyramidConsoleUI() : bgf::ConsoleUI<char>(3) {
     display_message("Welcome to Pyramid Tic-Tac-Toe! Align 3 symbols to win.");
 }
@@ -196,16 +121,22 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> PyramidConsoleUI::setup_player
         int choice;
         std::cout << "Enter Player " << (i + 1) << " (" << symbols[i] << ") name: ";
         std::cin >> name;
-        std::cout << "Choose type (1: Human, 2: Random Computer, 3: Smart AI): ";
+        std::cout << "Choose type (1: Human, 2: Random Computer): ";
         std::cin >> choice;
 
         if (choice == 2) {
             players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
-        } else if (choice == 3) {
-            players[i] = std::make_shared<PyramidAIPlayer>(name, symbols[i]);
         } else {
             players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
         }
     }
     return players;
+}
+
+void play_pyramid_tic_tac_toe() {
+    auto ui = std::make_unique<PyramidConsoleUI>();
+    auto board = std::make_unique<PyramidBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(std::move(board), players, std::move(ui));
+    engine.run();
 }
