@@ -105,89 +105,92 @@ std::vector<bgf::Move<char>> Diamond_board::get_valid_moves(char symbol) const {
         if (is_inside(r, c) && board[r][c] == empty_cell) moves.emplace_back(r, c, symbol);
     return moves;
 }
-bool Diamond_board::is_win(const bgf::Player<char>& player) const{
-char s= player.get_symbol();
+bool Diamond_board::is_win(const bgf::Player<char>& player) const {
+    char s = player.get_symbol();
 
-bool has3 = false;
-bool has4 = false;
+    struct FoundLine {
+        int len;
+        int dir;
+    };
 
-for (int r = 0; r < size; ++r) {
-    for (int c = 0; c <= size - 3; ++c) {
-        if (is_inside(r, c) && is_inside(r, c + 1) && is_inside(r, c + 2)) {
-            if (board[r][c] == s && board[r][c + 1] == s && board[r][c + 2] == s) {
-                    has3 = true;
-                }
-            }
-        }
-    }
-for (int r = 0; r < size; ++r) {
-        for (int c = 0; c <= size - 4; ++c) {
-            if (is_inside(r, c) && is_inside(r, c + 1) && is_inside(r, c + 2) && is_inside(r, c + 3)) {
-                if (board[r][c] == s && board[r][c + 1] == s && board[r][c + 2] == s && board[r][c + 3] == s) {
-                    has4 = true;
-                }
-            }
-        }
-    }
-for(int c =0;c<size;++c){
-    for(int r=0;r<size-3;++r){
-        if(is_inside(r,c) && is_inside(r+1,c) && is_inside(r+2,c)){
-            if(board[r][c]== s && board[r+1][c]== s && board[r+2][c]== s){
-                has3=true;
-            }
-        }
-    }
-}        
-for(int c =0;c<size;++c){
-    for(int r=0;r<size-4;++r){
-        if(is_inside(r,c) && is_inside(r+1,c) && is_inside(r+2,c) && is_inside(r+3,c)){
-            if(board[r][c]== s && board[r+1][c]== s && board[r+2][c]== s && board[r+3][c] == s){
-                has4=true;
-            }
-        }
-    }
-}
-for (int r = 0; r <= size - 3; ++r) {
+    std::vector<FoundLine> lines;
+
+    for (int r = 0; r < size; ++r) {
         for (int c = 0; c <= size - 3; ++c) {
-            if (is_inside(r, c) && is_inside(r + 1, c + 1) && is_inside(r + 2, c + 2)) {
-                if (board[r][c] == s && board[r + 1][c + 1] == s && board[r + 2][c + 2] == s) {
-                    has3 = true;
-                }
+            if (is_inside(r, c) && is_inside(r, c + 1) && is_inside(r, c + 2) &&
+                board[r][c] == s && board[r][c + 1] == s && board[r][c + 2] == s) {
+                lines.push_back({3, 0});
             }
         }
-    }
-for (int r = 0; r <= size - 4; ++r) {
         for (int c = 0; c <= size - 4; ++c) {
-            if (is_inside(r, c) && is_inside(r + 1, c + 1) && is_inside(r + 2, c + 2) && is_inside(r + 3, c + 3)) {
-                if (board[r][c] == s && board[r + 1][c + 1] == s && board[r + 2][c + 2] == s && board[r + 3][c + 3] == s) {
-                    has4 = true;
-                }
+            if (is_inside(r, c) && is_inside(r, c + 1) && is_inside(r, c + 2) && is_inside(r, c + 3) &&
+                board[r][c] == s && board[r][c + 1] == s && board[r][c + 2] == s && board[r][c + 3] == s) {
+                lines.push_back({4, 0});
             }
         }
     }
-for (int r = 0; r <= size - 3; ++r) {
+
+    for (int c = 0; c < size; ++c) {
+        for (int r = 0; r <= size - 3; ++r) {
+            if (is_inside(r, c) && is_inside(r + 1, c) && is_inside(r + 2, c) &&
+                board[r][c] == s && board[r + 1][c] == s && board[r + 2][c] == s) {
+                lines.push_back({3, 1});
+            }
+        }
+        for (int r = 0; r <= size - 4; ++r) {
+            if (is_inside(r, c) && is_inside(r + 1, c) && is_inside(r + 2, c) && is_inside(r + 3, c) &&
+                board[r][c] == s && board[r + 1][c] == s && board[r + 2][c] == s && board[r + 3][c] == s) {
+                lines.push_back({4, 1});
+            }
+        }
+    }
+
+    for (int r = 0; r <= size - 3; ++r) {
+        for (int c = 0; c <= size - 3; ++c) {
+            if (is_inside(r, c) && is_inside(r + 1, c + 1) && is_inside(r + 2, c + 2) &&
+                board[r][c] == s && board[r + 1][c + 1] == s && board[r + 2][c + 2] == s) {
+                lines.push_back({3, 2});
+            }
+        }
+    }
+    for (int r = 0; r <= size - 4; ++r) {
+        for (int c = 0; c <= size - 4; ++c) {
+            if (is_inside(r, c) && is_inside(r + 1, c + 1) && is_inside(r + 2, c + 2) && is_inside(r + 3, c + 3) &&
+                board[r][c] == s && board[r + 1][c + 1] == s && board[r + 2][c + 2] == s && board[r + 3][c + 3] == s) {
+                lines.push_back({4, 2});
+            }
+        }
+    }
+
+    for (int r = 0; r <= size - 3; ++r) {
         for (int c = 2; c < size; ++c) {
-            if (is_inside(r, c) && is_inside(r + 1, c - 1) && is_inside(r + 2, c - 2)) {
-                if (board[r][c] == s && board[r + 1][c - 1] == s && board[r + 2][c - 2] == s) {
-                    has3 = true;
-                }
+            if (is_inside(r, c) && is_inside(r + 1, c - 1) && is_inside(r + 2, c - 2) &&
+                board[r][c] == s && board[r + 1][c - 1] == s && board[r + 2][c - 2] == s) {
+                lines.push_back({3, 3});
             }
         }
     }
-for (int r = 0; r <= size - 4; ++r) {
+    for (int r = 0; r <= size - 4; ++r) {
         for (int c = 3; c < size; ++c) {
-            if (is_inside(r, c) && is_inside(r + 1, c - 1) && is_inside(r + 2, c - 2) && is_inside(r + 3, c - 3)) {
-                if (board[r][c] == s && board[r + 1][c - 1] == s && board[r + 2][c - 2] == s && board[r + 3][c - 3] == s) {
-                    has4 = true;
-                }
+            if (is_inside(r, c) && is_inside(r + 1, c - 1) && is_inside(r + 2, c - 2) && is_inside(r + 3, c - 3) &&
+                board[r][c] == s && board[r + 1][c - 1] == s && board[r + 2][c - 2] == s && board[r + 3][c - 3] == s) {
+                lines.push_back({4, 3});
             }
         }
     }
-if (has3 && has4) {
-        return true;
+
+    for (const auto& l3 : lines) {
+        if (l3.len != 3) continue;
+        for (const auto& l4 : lines) {
+            if (l4.len != 4) continue;
+            if (l3.dir != l4.dir) {
+                return true;
+            }
+        }
     }
-    return false;           
- };
+
+    return false;
+}
  bool Diamond_board:: is_draw(const bgf::Player<char>& player) const{
     if (n_moves == 13 && !is_win(player)) {
         return true;
