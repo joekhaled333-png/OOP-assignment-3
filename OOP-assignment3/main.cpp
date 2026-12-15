@@ -8,7 +8,8 @@
 #include "Four-in-a-row.h"
 #include "Ultimate_Game.h"  
 #include "Diamond.h" 
-#include "Misère.h" 
+#include "Misère.h"
+#include "SUS.h"
 #include <iostream>
 
 int main() {
@@ -25,10 +26,8 @@ int main() {
             << "7.  4x4 Tic-Tac-Toe\n"
             << "8.  Pyramid Tic-Tac-Toe\n"
             << "9.  Numerical Tic-Tac-Toe\n"
-            << "10. Obstacles Tic-Tac-Toe\n"
-            << "11. Infinity Tic-Tac-Toe\n"
-            << "12. Ultimate Tic-Tac-Toe\n"
-            << "13. Memory Tic-Tac-Toe\n"
+            << "10. Ultimate Tic-Tac-Toe\n"
+            << "11. Memory Tic-Tac-Toe\n"
             << "0.  Exit\n"
             << "Choice: ";
 
@@ -43,7 +42,7 @@ int main() {
 
         switch (choice) {
         case 1:
-            // play_sus();
+            play_SUS();
             break; 
         case 2:
             play_four_in_a_row();
@@ -63,7 +62,6 @@ int main() {
        case 7: 
            play_four_by_four_tic_tac_toe();
            break;
-        
         case 8: 
             play_pyramid_tic_tac_toe();
             break;
@@ -71,15 +69,9 @@ int main() {
            play_Numerical();
             break;
         case 10:
-            // play_obstacles_tic_tac_toe();
-            break;
-        case 11:
-            // play_infinity_tic_tac_toe();
-            break;
-        case 12:
             play_ultimate_tic_tac_toe();
             break;
-        case 13:
+        case 11:
             play_memory_tic_tac_toe();
             break;
 
