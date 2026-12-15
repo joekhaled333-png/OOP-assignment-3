@@ -24,7 +24,16 @@ class TicTacToe5x5Board : public bgf::Board<char> {
         bool is_draw(const bgf::Player<char>& player) const override;
         
         bool game_is_over(const bgf::Player<char>& player) const override;
+
+        std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
+
+class tictactoe5x5_ai_player : public bgf::Player<char> {
+    public:
+        tictactoe5x5_ai_player(const std::string& name, char symbol);
+        std::optional<bgf::Move<char>> choose_move() override;
+};
+
 class tictactoe5x5_UI : public bgf::ConsoleUI<char> {
     public:
         tictactoe5x5_UI();
