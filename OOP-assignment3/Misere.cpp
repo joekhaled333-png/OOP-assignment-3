@@ -1,5 +1,5 @@
 
-#include "Misère.h"
+#include "Misere.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
