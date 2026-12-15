@@ -8,7 +8,7 @@
 #include "Four-in-a-row.h"
 #include "Ultimate_Game.h"  
 #include "Diamond.h" 
-#include "Misère.h"
+#include "Misere.h"
 #include "SUS.h"
 #include <iostream>
 
