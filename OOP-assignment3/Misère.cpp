@@ -105,6 +105,17 @@ return false;
 bool MisereBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !is_lose(player);
 }
+std::vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < columns; ++c) {
+            if (board[r][c] == BLANK) {
+                moves.emplace_back(r, c, symbol);
+            }
+        }
+    }
+    return moves;
+}
 
 MisereConsoleUI::MisereConsoleUI()
     : bgf::ConsoleUI<char>(3) {
